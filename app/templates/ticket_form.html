@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI 工单运营助手</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <main class="container">
+    <header class="hero">
+      <p class="eyebrow">AI + 业务流程自动化</p>
+      <h1>AI 工单运营助手</h1>
+      <p class="subtext">提交一条工单，系统自动完成分类、字段提取、处理建议生成和结果沉淀。</p>
+    </header>
+    <section class="card">
+      {% if error %}
+      <div class="error">{{ error }}</div>
+      {% endif %}
+      <form method="post" action="/tickets" class="form-grid">
+        <label>
+          <span>工单标题</span>
+          <input name="title" placeholder="例如：生产环境升级后同步失败" required>
+        </label>
+        <label>
+          <span>来源渠道</span>
+          <input name="source" placeholder="例如：Web / 电话 / 邮件">
+        </label>
+        <label>
+          <span>联系人</span>
+          <input name="contact" placeholder="例如：张三">
+        </label>
+        <label>
+          <span>用户优先级</span>
+          <input name="submitted_priority" placeholder="例如：P1 / P2 / P3">
+        </label>
+        <label class="full">
+          <span>工单正文</span>
+          <textarea name="content" rows="8" placeholder="请描述客户、产品、问题现象和影响范围" required></textarea>
+        </label>
+        <div class="actions full">
+          <button type="submit">提交并分析</button>
+          <a href="/tickets" class="ghost-link">查看工单列表</a>
+          <a href="/reports/daily" class="ghost-link">查看日报摘要</a>
+        </div>
+      </form>
+    </section>
+  </main>
+</body>
+</html>

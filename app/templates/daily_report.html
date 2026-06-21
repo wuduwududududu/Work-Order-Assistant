@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>日报摘要</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <main class="container">
+    <header class="section-head">
+      <div>
+        <p class="eyebrow">运营摘要</p>
+        <h1>{{ today }} 工单日报</h1>
+      </div>
+      <a href="/" class="ghost-link">返回录入页</a>
+    </header>
+    <section class="stats-grid">
+      <article class="card stat"><span>今日总工单</span><strong>{{ report.total_tickets }}</strong></article>
+      <article class="card stat"><span>高优先级</span><strong>{{ report.high_priority_count }}</strong></article>
+      <article class="card stat"><span>需升级</span><strong>{{ report.escalation_count }}</strong></article>
+    </section>
+    <section class="detail-grid">
+      <article class="card">
+        <h2>分类统计</h2>
+        {% for category, count in report.category_counts.items() %}
+        <p>{{ category }}：{{ count }}</p>
+        {% else %}
+        <p>暂无统计数据。</p>
+        {% endfor %}
+      </article>
+      <article class="card">
+        <h2>高频问题</h2>
+        {% for issue in report.top_issue_summaries %}
+        <p>{{ loop.index }}. {{ issue }}</p>
+        {% else %}
+        <p>暂无高频问题。</p>
+        {% endfor %}
+      </article>
+    </section>
+    <section class="card">
+      <h2>AI 运营建议</h2>
+      <p class="prewrap">{{ report.summary_text }}</p>
+    </section>
+  </main>
+</body>
+</html>

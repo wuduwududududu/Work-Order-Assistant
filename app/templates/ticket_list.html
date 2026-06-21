@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>工单列表</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <main class="container">
+    <header class="section-head">
+      <h1>工单列表</h1>
+      <a href="/" class="ghost-link">返回录入页</a>
+    </header>
+    <section class="card">
+      <form method="get" action="/tickets" class="filters">
+        <input name="category" value="{{ category }}" placeholder="按分类筛选">
+        <select name="needs_escalation">
+          <option value="" {% if not needs_escalation %}selected{% endif %}>全部升级状态</option>
+          <option value="true" {% if needs_escalation == 'true' %}selected{% endif %}>仅看需升级</option>
+          <option value="false" {% if needs_escalation == 'false' %}selected{% endif %}>仅看无需升级</option>
+        </select>
+        <button type="submit">筛选</button>
+      </form>
+    </section>
+    <section class="ticket-table">
+      {% for ticket in tickets %}
+      <article class="ticket-row">
+        <div>
+          <a href="/tickets/{{ ticket.id }}" class="ticket-title">{{ ticket.title }}</a>
+          <p class="meta">{{ ticket.customer_name or '未识别客户' }} · {{ ticket.product_name or '未识别产品' }}</p>
+        </div>
+        <div class="badges">
+          <span class="badge">{{ ticket.category }}</span>
+          <span class="badge">{{ ticket.normalized_priority }}</span>
+          {% if ticket.needs_escalation %}
+          <span class="badge danger">需升级</span>
+          {% endif %}
+        </div>
+      </article>
+      {% else %}
+      <section class="card">
+        <p>暂无工单记录。</p>
+      </section>
+      {% endfor %}
+    </section>
+  </main>
+</body>
+</html>

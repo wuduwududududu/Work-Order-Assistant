@@ -1,0 +1,37 @@
+[
+  {
+    "title": "Windows 安装后服务无法启动",
+    "content": "客户安装 FaceWord 企业版后启动服务提示 8080 端口被占用。",
+    "source": "web",
+    "contact": "王敏",
+    "submitted_priority": "P1"
+  },
+  {
+    "title": "管理员账号无法登录",
+    "content": "客户反馈管理员账号登录后提示无权限，请尽快排查。",
+    "source": "email",
+    "contact": "陈晨",
+    "submitted_priority": "P2"
+  },
+  {
+    "title": "客户投诉响应慢",
+    "content": "某客户投诉售后响应过慢，要求今天内给出处理方案。",
+    "source": "phone",
+    "contact": "刘洋",
+    "submitted_priority": "P1"
+  },
+  {
+    "title": "报表导出功能不会用",
+    "content": "客户询问产品报表导出功能如何配置和使用。",
+    "source": "web",
+    "contact": "赵悦",
+    "submitted_priority": "P3"
+  },
+  {
+    "title": "生产环境升级后无法同步",
+    "content": "系统升级后数据同步失败，影响生产环境业务，请立即处理。",
+    "source": "phone",
+    "contact": "周凯",
+    "submitted_priority": "P0"
+  }
+]

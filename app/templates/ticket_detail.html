@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>工单详情</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <main class="container">
+    <header class="section-head">
+      <h1>{{ ticket.title }}</h1>
+      <div class="actions">
+        <a href="/tickets" class="ghost-link">返回列表</a>
+        <a href="/reports/daily" class="ghost-link">查看日报</a>
+      </div>
+    </header>
+    <section class="detail-grid">
+      <article class="card">
+        <h2>原始工单</h2>
+        <p><strong>来源：</strong>{{ ticket.source or '未填写' }}</p>
+        <p><strong>联系人：</strong>{{ ticket.contact or '未填写' }}</p>
+        <p><strong>用户优先级：</strong>{{ ticket.submitted_priority or '未填写' }}</p>
+        <p class="prewrap">{{ ticket.content }}</p>
+      </article>
+      <article class="card">
+        <h2>AI 处理结果</h2>
+        <p><strong>分类：</strong>{{ ticket.category }}</p>
+        <p><strong>标准优先级：</strong>{{ ticket.normalized_priority }}</p>
+        <p><strong>紧急程度：</strong>{{ ticket.urgency }}</p>
+        <p><strong>是否升级：</strong>{% if ticket.needs_escalation %}是{% else %}否{% endif %}</p>
+        <p><strong>客户名：</strong>{{ ticket.customer_name or '未识别' }}</p>
+        <p><strong>产品名：</strong>{{ ticket.product_name or '未识别' }}</p>
+        <p><strong>问题摘要：</strong>{{ ticket.issue_summary or '未识别' }}</p>
+        <p><strong>错误详情：</strong>{{ ticket.error_details or '未识别' }}</p>
+        <p><strong>标签：</strong>
+          {% for tag in tags %}
+          <span class="badge">{{ tag }}</span>
+          {% else %}
+          无
+          {% endfor %}
+        </p>
+        <p class="prewrap"><strong>处理建议：</strong>{{ ticket.suggestion }}</p>
+      </article>
+    </section>
+  </main>
+</body>
+</html>
